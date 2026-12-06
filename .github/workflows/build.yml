@@ -13,7 +13,7 @@ jobs:
       - name: Compile .elf and .3dsx
         run: |
           docker run --rm -v "$PWD":/work -w /work devkitpro/devkitarm \
-            bash -c "dkp-pacman -Sy --noconfirm 3ds-dev && make"
+            bash build.sh
 
       - name: Download makerom and bannertool
         run: |
