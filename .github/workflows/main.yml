@@ -1,0 +1,42 @@
+name: Build 3DS
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile .elf and .3dsx
+        run: |
+          docker run --rm -v "$PWD":/work -w /work devkitpro/devkitarm \
+            bash -c "dkp-pacman -Sy --noconfirm 3ds-dev && make"
+
+      - name: Download makerom and bannertool
+        run: |
+          mkdir tools && cd tools
+          gh release download -R 3DSGuy/Project_CTR -p '*ubuntu_x86_64*'
+          gh release download -R Steveice10/bannertool -p 'bannertool.zip'
+          for z in *.zip; do unzip -o "$z"; done
+          find . -type f
+
+      - name: Build .cia
+        run: |
+          MAKEROM=$(find tools -type f -name 'makerom*' ! -name '*.zip' | head -1)
+          BANNERTOOL=$(find tools -type f -path '*linux-x86_64*' -name 'bannertool' | head -1)
+          chmod +x "$MAKEROM" "$BANNERTOOL"
+          "$BANNERTOOL" makebanner -i banner.png -a audio.wav -o banner.bnr
+          "$BANNERTOOL" makesmdh -s "Nullscape 3DS" -l "Collect, rush, escape" -p "Homebrew" -i icon.png -o icon.icn
+          "$MAKEROM" -f cia -o nullscape3ds.cia -rsf nullscape3ds.rsf -target t -exefslogo \
+            -elf nullscape3ds.elf -icon icon.icn -banner banner.bnr -desc app:4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nullscape3DS
+          path: |
+            nullscape3ds.cia
+            nullscape3ds.3dsx
+            nullscape3ds.smdh
