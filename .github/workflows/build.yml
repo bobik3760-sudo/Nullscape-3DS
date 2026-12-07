@@ -2,6 +2,8 @@ name: Build 3DS
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,3 +37,11 @@ jobs:
             nullscape3ds.cia
             nullscape3ds.3dsx
             nullscape3ds.smdh
+
+      - name: Publish to Releases
+        run: |
+          gh release delete latest --cleanup-tag -y -R "${{ github.repository }}" || true
+          gh release create latest nullscape3ds.cia nullscape3ds.3dsx \
+            -R "${{ github.repository }}" --target "${{ github.sha }}" \
+            --title "Nullscape 3DS (latest build)" \
+            --notes "Automatic build of commit ${{ github.sha }}. Install the .cia with FBI, or run the .3dsx from the Homebrew Launcher."
