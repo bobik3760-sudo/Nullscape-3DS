@@ -196,8 +196,10 @@ static void updatePlay(u32 kDown, u32 kHeld) {
   if (dashT > 0) { dashT--; nx = fx * 4.6f; ny = fy * 4.6f; }
   else { nx = ix * 1.7f * spdMul; ny = iy * 1.7f * spdMul; }
   px += nx; py += ny;
-  if (px < 2) px = 2; if (px > MW * TS - 2) px = MW * TS - 2;
-  if (py < 2) py = 2; if (py > MH * TS - 2) py = MH * TS - 2;
+  if (px < 2) px = 2;
+  if (px > MW * TS - 2) px = MW * TS - 2;
+  if (py < 2) py = 2;
+  if (py > MH * TS - 2) py = MH * TS - 2;
 
   // tile effects
   int t = tileAt(px, py);
