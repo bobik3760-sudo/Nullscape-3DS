@@ -18,8 +18,8 @@ fi
 
 if [ "$ok" != 1 ]; then
   echo "== bannertool: build from source mirror"
-  if git clone --recursive https://github.com/RedTopper/bannertool src_bt && (cd src_bt && make); then
-    f=$(find src_bt -type f -name bannertool | head -1)
+  if git clone --recursive https://github.com/RedTopper/bannertool src_bt && (cd src_bt && cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j2); then
+    f=$(find src_bt -type f -name bannertool -perm -u+x | head -1)
     if [ -n "$f" ]; then cp "$f" "$B"; ok=1; fi
   fi
 fi
