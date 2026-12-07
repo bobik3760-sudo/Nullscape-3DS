@@ -16,18 +16,12 @@ jobs:
             bash build.sh
 
       - name: Download makerom and bannertool
-        run: |
-          mkdir tools && cd tools
-          curl -fL -o makerom.zip https://github.com/3DSGuy/Project_CTR/releases/download/makerom-v0.17/makerom-v0.17-ubuntu_x86_64.zip
-          curl -fL -o bannertool.zip https://github.com/Steveice10/bannertool/releases/download/1.1.0/bannertool.zip
-          unzip -o makerom.zip -d makerom_dir
-          unzip -o bannertool.zip -d bannertool_dir
-          find . -type f
+        run: bash get_tools.sh
 
       - name: Build .cia
         run: |
           MAKEROM=$(find tools/makerom_dir -type f -name 'makerom*' | head -1)
-          BANNERTOOL=$(find tools/bannertool_dir -type f -path '*linux-x86_64*' -name 'bannertool' | head -1)
+          BANNERTOOL=$(find tools/bannertool_dir -type f -name 'bannertool' | head -1)
           chmod +x "$MAKEROM" "$BANNERTOOL"
           "$BANNERTOOL" makebanner -i banner.png -a audio.wav -o banner.bnr
           "$BANNERTOOL" makesmdh -s "Nullscape 3DS" -l "Collect, rush, escape" -p "Homebrew" -i icon.png -o icon.icn
