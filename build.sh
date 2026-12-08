@@ -3,6 +3,7 @@
 need=0
 [ -f /opt/devkitpro/libctru/include/citro2d.h ] || need=1
 [ -x /opt/devkitpro/tools/bin/3dsxtool ] || need=1
+[ -x /opt/devkitpro/tools/bin/picasso ] || need=1
 if [ "$need" = 1 ]; then
   ok=0
   for i in 1 2 3 4 5 6; do
