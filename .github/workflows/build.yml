@@ -1,3 +1,4 @@
+
 name: Build 3DS
 on:
   push:
@@ -27,8 +28,14 @@ jobs:
           chmod +x "$MAKEROM" "$BANNERTOOL"
           "$BANNERTOOL" makebanner -i banner.png -a audio.wav -o banner.bnr
           "$BANNERTOOL" makesmdh -s "Nullscape 3DS" -l "Collect, rush, escape" -p "Homebrew" -i icon.png -o icon.icn
-          "$MAKEROM" -f cia -o nullscape3ds.cia -rsf nullscape3ds.rsf -target t -exefslogo \
-            -elf nullscape3ds.elf -icon icon.icn -banner banner.bnr -desc app:4
+          # Full RSF (grants dsp::DSP so the CIA has sound). If makerom rejects it,
+          # fall back to the minimal RSF (CIA still works, but without sound).
+          if ! "$MAKEROM" -f cia -o nullscape3ds.cia -rsf nullscape3ds.rsf -target t -exefslogo \
+              -elf nullscape3ds.elf -icon icon.icn -banner banner.bnr; then
+            echo "::warning::Full RSF failed - building fallback CIA (no sound permission)"
+            "$MAKEROM" -f cia -o nullscape3ds.cia -rsf nullscape3ds_min.rsf -target t -exefslogo \
+              -elf nullscape3ds.elf -icon icon.icn -banner banner.bnr -desc app:4
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
