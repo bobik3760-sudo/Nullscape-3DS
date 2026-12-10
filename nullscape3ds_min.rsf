@@ -1,0 +1,17 @@
+BasicInfo:
+  Title                   : Nullscape3DS
+  CompanyCode             : "00"
+  ProductCode             : CTR-P-NSCP
+  ContentType             : Application
+  Logo                    : Nintendo
+
+TitleInfo:
+  UniqueId                : 0xF4E51
+  Category                : Application
+
+Option:
+  UseOnSD                 : true
+  FreeProductCode         : true
+  MediaFootPadding        : false
+  EnableCrypt             : false
+  EnableCompress          : true
